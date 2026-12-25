@@ -1,0 +1,10 @@
+{
+  "test": {
+    "accuracy": 0.8859,
+    "loss": 0.3687431823730469
+  },
+  "best_val_accuracy": 0.8854,
+  "epochs": 100,
+  "batch_size": 256,
+  "seed": 42
+}

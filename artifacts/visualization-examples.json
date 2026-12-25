@@ -1,0 +1,27 @@
+[
+  {
+    "index": 1,
+    "actual": "Bacterial Spot",
+    "predicted": "Bacterial Spot"
+  },
+  {
+    "index": 19,
+    "actual": "Early Blight",
+    "predicted": "Healthy"
+  },
+  {
+    "index": 0,
+    "actual": "Healthy",
+    "predicted": "Healthy"
+  },
+  {
+    "index": 6,
+    "actual": "Late Blight",
+    "predicted": "Healthy"
+  },
+  {
+    "index": 4,
+    "actual": "Leaf Mold",
+    "predicted": "Healthy"
+  }
+]

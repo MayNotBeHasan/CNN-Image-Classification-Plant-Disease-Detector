@@ -1,0 +1,10 @@
+torch>=2.6,<3
+torchvision>=0.21,<1
+numpy>=1.26,<3
+Pillow>=10,<13
+pyarrow>=17,<25
+scikit-learn>=1.5,<2
+matplotlib>=3.8,<4
+Flask>=3.1,<4
+notebook>=7,<8
+ipykernel>=6,<8

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomato Leaf Image Classifier</title>
+  <style>
+    body {font-family:system-ui,sans-serif;background:#edf3ee;color:#233d30;margin:0}
+    main {max-width:760px;margin:40px auto;padding:24px}
+    section {background:white;border-radius:14px;padding:24px;margin:16px 0}
+    button {background:#276348;color:white;padding:10px 18px;border:0;border-radius:7px;cursor:pointer}
+    .images {display:flex;gap:18px;flex-wrap:wrap}
+    img {border-radius:9px;max-width:100%}
+    .bar {background:#e1ebe4;height:10px;border-radius:8px;overflow:hidden}
+    .fill {background:#39835b;height:100%}
+    .error {color:#a12d2d}
+  </style>
+</head>
+<body><main>
+  <h1>Tomato Leaf Image Classifier</h1>
+  <p>Upload a tomato leaf photo to compare five learned image classes.</p>
+  <section>
+    <form method="post" enctype="multipart/form-data">
+      <input type="file" name="leaf" accept="image/*" required>
+      <button type="submit">Classify image</button>
+    </form>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  </section>
+  {% if result %}
+  <section>
+    <h2>{{ result.label }}</h2>
+    <p>Model confidence {{ "%.1f"|format(result.confidence*100) }}%</p>
+    <div class="images">
+      <div><img src="{{ result.original }}" width="220" alt="Uploaded leaf"><p>Input</p></div>
+      <div><img src="{{ result.heatmap }}" width="220" alt="Grad-CAM overlay"><p>Grad-CAM</p></div>
+    </div>
+    {% for label, score in result.scores %}
+      <p>{{ label }} · {{ "%.1f"|format(score*100) }}%</p>
+      <div class="bar"><div class="fill" style="width:{{ score*100 }}%"></div></div>
+    {% endfor %}
+  </section>
+  {% endif %}
+  <p>Educational demonstration. Predictions can be wrong, especially on images outside the training dataset.</p>
+</main></body>
+</html>
